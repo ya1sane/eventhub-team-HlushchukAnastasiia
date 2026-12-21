@@ -107,6 +107,9 @@ Windows: працюйте у WSL2 або Git Bash і одразу виконай
 ```bash
 pnpm install
 
+# локальне оточення фронтенду
+cp apps/web/.env.example apps/web/.env.local
+
 # згенерувати типи зі специфікації
 # (обов'язково після кожної зміни openapi.yaml)
 pnpm contracts
