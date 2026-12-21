@@ -1,0 +1,36 @@
+import { HttpException } from "@nestjs/common";
+import type { Problem } from "@eventhub/contracts";
+import * as E from "./domain-errors";
+
+export type ProblemBody = Problem & { errors?: E.ValidationIssue[] };
+
+type ErrorClass = abstract new (...args: never[]) => E.DomainError;
+
+const MAP: [ErrorClass, string, string, number][] = [
+  [E.InvalidCursor, "invalid-query", "Некоректний параметр запиту", 400],
+  [E.EventNotFound, "not-found", "Подію не знайдено", 404],
+  [E.OrderNotFound, "not-found", "Замовлення не знайдено", 404],
+  [E.NotOrderOwner, "not-owner", "Доступ до чужого замовлення заборонено", 403],
+  [E.SeatHeld, "seat-held", "Місце утримує інший покупець", 409],
+  [E.OrderNotCancellable, "order-not-cancellable", "Замовлення вже скасоване", 409],
+  [E.EventCancelled, "event-cancelled", "Подію скасовано організатором", 410],
+];
+
+export function toProblem(err: unknown): ProblemBody {
+  if (err instanceof E.RequestValidationFailed) {
+    return {
+      type: "/errors/invalid-query",
+      title: "Некоректний параметр запиту",
+      status: 400,
+      detail: err.issues.map((i) => `${i.field}: ${i.message}`).join("; "),
+      errors: err.issues,
+    };
+  }
+  for (const [cls, slug, title, status] of MAP) {
+    if (err instanceof cls) return { type: `/errors/${slug}`, title, status, detail: err.message };
+  }
+  if (err instanceof HttpException) {
+    return { type: "about:blank", title: err.message, status: err.getStatus() };
+  }
+  return { type: "about:blank", title: "Внутрішня помилка сервера", status: 500 };
+}
