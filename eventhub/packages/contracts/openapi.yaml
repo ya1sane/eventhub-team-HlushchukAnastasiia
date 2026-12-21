@@ -128,6 +128,8 @@ paths:
       operationId: createOrder
       summary: Створити замовлення
       tags: [orders]
+      parameters:
+        - $ref: "#/components/parameters/UserId"
       requestBody:
         required: true
         content:
@@ -182,6 +184,7 @@ paths:
       summary: Переглянути замовлення
       tags: [orders]
       parameters:
+        - $ref: "#/components/parameters/UserId"
         - name: orderId
           in: path
           required: true
@@ -217,6 +220,7 @@ paths:
       summary: Скасувати замовлення
       tags: [orders]
       parameters:
+        - $ref: "#/components/parameters/UserId"
         - name: orderId
           in: path
           required: true
@@ -257,6 +261,14 @@ paths:
                   value: { type: /errors/order-not-cancellable, title: Замовлення вже скасоване, status: 409 }
 
 components:
+  parameters:
+    UserId:
+      name: x-user-id
+      in: header
+      required: false
+      description: Тимчасовий ідентифікатор покупця до появи автентифікації
+      schema: { type: string }
+
   schemas:
     Event:
       type: object

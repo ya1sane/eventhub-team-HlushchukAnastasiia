@@ -1,0 +1,58 @@
+import type { Event } from "@eventhub/contracts";
+
+export const EVENTS: Event[] = [
+  {
+    id: "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8e9f",
+    title: "Симфонічний вечір",
+    category: "concert",
+    startsAt: "2026-10-12T19:00:00Z",
+    venue: { id: "018f2c1e-0000-7c3d-9e1f-2a5b6c7d8e00", name: "Філармонія", city: "Вінниця" },
+    minPrice: { amount: 25000, currency: "UAH" },
+    availableSeats: 143,
+  },
+  {
+    id: "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8ea0",
+    title: "Джазовий квартет",
+    category: "concert",
+    startsAt: "2026-10-19T20:00:00Z",
+    venue: { id: "018f2c1e-0000-7c3d-9e1f-2a5b6c7d8e01", name: "Клуб «Підвал»", city: "Вінниця" },
+    minPrice: { amount: 18000, currency: "UAH" },
+    availableSeats: 12,
+  },
+  {
+    id: "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8ea1",
+    title: "Вистава «Лісова пісня»",
+    category: "theatre",
+    startsAt: "2026-10-19T20:00:00Z",
+    venue: { id: "018f2c1e-0000-7c3d-9e1f-2a5b6c7d8e02", name: "Театр імені Заньковецької", city: "Львів" },
+    minPrice: { amount: 30000, currency: "UAH" },
+    availableSeats: 80,
+  },
+  {
+    id: "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8ea2",
+    title: "Осінній фестиваль",
+    category: "festival",
+    startsAt: "2026-10-25T12:00:00Z",
+    venue: { id: "018f2c1e-0000-7c3d-9e1f-2a5b6c7d8e03", name: "Парк культури", city: "Львів" },
+    minPrice: { amount: 15000, currency: "UAH" },
+    availableSeats: 500,
+  },
+  {
+    id: "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8ea3",
+    title: "Фінал кубка з волейболу",
+    category: "sport",
+    startsAt: "2026-11-02T16:00:00Z",
+    venue: { id: "018f2c1e-0000-7c3d-9e1f-2a5b6c7d8e04", name: "Палац спорту", city: "Київ" },
+    minPrice: { amount: 20000, currency: "UAH" },
+    availableSeats: 900,
+  },
+  {
+    id: "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8ea4",
+    title: "Камерний оркестр",
+    category: "concert",
+    startsAt: "2026-11-10T18:00:00Z",
+    venue: { id: "018f2c1e-0000-7c3d-9e1f-2a5b6c7d8e05", name: "Філармонія", city: "Одеса" },
+    minPrice: { amount: 22000, currency: "UAH" },
+    availableSeats: 210,
+  },
+];
