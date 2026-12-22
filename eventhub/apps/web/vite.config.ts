@@ -14,5 +14,13 @@ export default defineConfig({
   server: {
     port: 5173,
     strictPort: true,
+    // фронтенд і API на одному сайті: cookie належить сторінці
+    proxy: {
+      "/api": {
+        target: "http://127.0.0.1:3000",
+        rewrite: (path) => path.replace(/^\/api/, ""),
+        cookiePathRewrite: { "/auth": "/api/auth" },
+      },
+    },
   },
 });

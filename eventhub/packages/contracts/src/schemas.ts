@@ -32,3 +32,11 @@ export const createOrderBody = z.object({
   seatIds: z.array(z.string().min(1)).min(1),
 });
 export type CreateOrderBody = z.infer<typeof createOrderBody>;
+
+const email = z.string().trim().toLowerCase().email();
+
+export const registerBody = z.object({ email, password: z.string().min(10).max(128) });
+export type RegisterBody = z.infer<typeof registerBody>;
+
+export const loginBody = z.object({ email, password: z.string().min(1).max(128) });
+export type LoginBody = z.infer<typeof loginBody>;

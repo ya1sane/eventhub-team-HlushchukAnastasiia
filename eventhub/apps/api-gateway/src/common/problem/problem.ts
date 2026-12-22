@@ -9,6 +9,10 @@ type ErrorClass = abstract new (...args: never[]) => E.DomainError;
 const MAP: [ErrorClass, string, string, number][] = [
   [E.InvalidCursor, "invalid-query", "Некоректний параметр запиту", 400],
   [E.SeatNotFound, "invalid-query", "Некоректний параметр запиту", 400],
+  [E.Unauthenticated, "unauthenticated", "Потрібно увійти в систему", 401],
+  [E.InvalidCredentials, "invalid-credentials", "Невірна пошта або пароль", 401],
+  [E.InvalidRefreshToken, "invalid-refresh-token", "Сеанс недійсний", 401],
+  [E.EmailTaken, "email-taken", "Ця пошта вже зареєстрована", 409],
   [E.EventNotFound, "not-found", "Подію не знайдено", 404],
   [E.OrderNotFound, "not-found", "Замовлення не знайдено", 404],
   [E.NotOrderOwner, "not-owner", "Доступ до чужого замовлення заборонено", 403],

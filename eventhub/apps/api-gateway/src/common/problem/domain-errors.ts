@@ -64,3 +64,27 @@ export class SeatNotFound extends DomainError {
     super(`Місця ${seatId} немає в цій події`);
   }
 }
+
+export class Unauthenticated extends DomainError {
+  constructor() {
+    super("Потрібно увійти в систему");
+  }
+}
+
+export class InvalidCredentials extends DomainError {
+  constructor() {
+    super("Невірна пошта або пароль");
+  }
+}
+
+export class InvalidRefreshToken extends DomainError {
+  constructor() {
+    super("Сеанс недійсний, увійдіть знову");
+  }
+}
+
+export class EmailTaken extends DomainError {
+  constructor() {
+    super("Ця пошта вже зареєстрована");
+  }
+}
