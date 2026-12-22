@@ -13,6 +13,7 @@ export const eventCategory = z.enum(["concert", "theatre", "sport", "festival"])
 
 export const listEventsQuery = z.object({
   city: z.string().trim().min(1).optional(),
+  q: z.string().trim().min(1).max(100).optional(),
   from: z.string().date().optional(),
   to: z.string().date().optional(),
   category: eventCategory.optional(),

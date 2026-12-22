@@ -29,6 +29,11 @@ paths:
           required: false
           description: Показати події, що починаються не раніше цієї дати
           schema: { type: string, format: date }
+        - name: q
+          in: query
+          required: false
+          description: Пошук за частиною назви (без урахування регістру)
+          schema: { type: string, minLength: 1, maxLength: 100 }
         - name: to
           in: query
           required: false
@@ -260,6 +265,64 @@ paths:
                 order-not-cancellable:
                   value: { type: /errors/order-not-cancellable, title: Замовлення вже скасоване, status: 409 }
 
+  /favorites:
+    get:
+      operationId: listFavorites
+      summary: Обрані події покупця
+      tags: [favorites]
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+      responses:
+        "200":
+          description: Ідентифікатори обраних подій
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FavoriteList" }
+              examples:
+                default:
+                  value: { eventIds: [018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8e9f] }
+
+  /favorites/{eventId}:
+    put:
+      operationId: addFavorite
+      summary: Додати подію до обраних (повторний виклик нічого не змінює)
+      tags: [favorites]
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+        - name: eventId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Оновлений список
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FavoriteList" }
+              examples:
+                default:
+                  value: { eventIds: [018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8e9f] }
+        "404": { $ref: "#/components/responses/NotFound" }
+    delete:
+      operationId: removeFavorite
+      summary: Прибрати подію з обраних
+      tags: [favorites]
+      parameters:
+        - $ref: "#/components/parameters/UserId"
+        - name: eventId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        "200":
+          description: Оновлений список
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/FavoriteList" }
+              examples:
+                default:
+                  value: { eventIds: [] }
+
 components:
   parameters:
     UserId:
@@ -316,6 +379,12 @@ components:
       properties:
         eventId: { type: string, format: uuid }
         seatIds: { type: array, minItems: 1, items: { type: string } }
+
+    FavoriteList:
+      type: object
+      required: [eventIds]
+      properties:
+        eventIds: { type: array, items: { type: string, format: uuid } }
 
     Order:
       type: object

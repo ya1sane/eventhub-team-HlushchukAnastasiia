@@ -5,6 +5,7 @@ import { LoggerModule } from "nestjs-pino";
 import { CatalogModule } from "./catalog/catalog.module";
 import { ProblemFilter } from "./common/problem/problem.filter";
 import { env } from "./config/env";
+import { FavoritesModule } from "./favorites/favorites.module";
 import { HealthModule } from "./health/health.module";
 import { OrdersModule } from "./orders/orders.module";
 import { PrismaModule } from "./prisma/prisma.module";
@@ -31,6 +32,7 @@ import { PrismaModule } from "./prisma/prisma.module";
     HealthModule,
     CatalogModule,
     OrdersModule,
+    FavoritesModule,
   ],
   providers: [{ provide: APP_FILTER, useClass: ProblemFilter }],
 })
