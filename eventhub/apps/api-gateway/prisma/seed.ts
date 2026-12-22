@@ -1,5 +1,6 @@
 import "dotenv/config";
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient, Role } from "@prisma/client";
+import * as argon2 from "argon2";
 
 const prisma = new PrismaClient();
 
@@ -37,7 +38,27 @@ const PAID_ORDERS = [
   ["018f2c1e-9999-7c3d-9e1f-2a5b6c7d8e02", "018f2c1e-4a7b-7c3d-9e1f-2a5b6c7d8ea5", 3],
 ] as const;
 
+const USERS = [
+  { email: "student@example.com", role: Role.USER },
+  { email: "organizer@example.com", role: Role.ORGANIZER },
+  { email: "organizer2@example.com", role: Role.ORGANIZER },
+  { email: "admin@example.com", role: Role.ADMIN },
+];
+
 async function main(): Promise<void> {
+  // користувачі створюються перед подіями: події посилаються на організатора
+  const passwordHash = await argon2.hash("eventhub-demo-2026", { type: argon2.argon2id });
+  const userIds: string[] = [];
+  for (const u of USERS) {
+    const user = await prisma.user.upsert({
+      where: { email: u.email },
+      update: { role: u.role },
+      create: { ...u, passwordHash },
+    });
+    userIds.push(user.id);
+  }
+  const [, organizer1, organizer2] = userIds;
+
   for (const v of VENUES) {
     await prisma.venue.upsert({ where: { id: v.id }, update: v, create: v });
   }
@@ -47,9 +68,10 @@ async function main(): Promise<void> {
   await prisma.seat.deleteMany({});
 
   let seatTotal = 0;
-  for (const { seats, startsAt, ...e } of EVENTS) {
+  for (const [index, { seats, startsAt, ...e }] of EVENTS.entries()) {
     const data = {
       ...e,
+      organizerId: index < 5 ? organizer1 : organizer2,
       startsAt: new Date(startsAt),
       availableSeats: seats,
       cancelledAt: e.id === CANCELLED ? new Date("2026-10-01T00:00:00Z") : null,
@@ -90,7 +112,7 @@ async function main(): Promise<void> {
     await prisma.event.update({ where: { id: eventId }, data: { availableSeats: { decrement: count } } });
   }
 
-  console.log(`Створено ${VENUES.length} майданчиків, ${EVENTS.length} подій, ${seatTotal} місце`);
+  console.log(`Створено ${VENUES.length} майданчиків, ${EVENTS.length} подій, ${seatTotal} місць, ${USERS.length} користувачі`);
 }
 
 main().finally(() => prisma.$disconnect());

@@ -35,12 +35,6 @@ export class OrderNotFound extends DomainError {
   }
 }
 
-export class NotOrderOwner extends DomainError {
-  constructor(readonly orderId: string) {
-    super(`Замовлення ${orderId} належить іншому покупцю`);
-  }
-}
-
 export class SeatHeld extends DomainError {
   constructor(readonly seatId: string) {
     super(`Місце ${seatId} утримує інший покупець`);
@@ -62,5 +56,65 @@ export class OrderNotCancellable extends DomainError {
 export class SeatNotFound extends DomainError {
   constructor(readonly seatId: string) {
     super(`Місця ${seatId} немає в цій події`);
+  }
+}
+
+export class Unauthenticated extends DomainError {
+  constructor() {
+    super("Потрібно увійти в систему");
+  }
+}
+
+export class InvalidCredentials extends DomainError {
+  constructor() {
+    super("Невірна пошта або пароль");
+  }
+}
+
+export class InvalidRefreshToken extends DomainError {
+  constructor() {
+    super("Сеанс недійсний, увійдіть знову");
+  }
+}
+
+export class EmailTaken extends DomainError {
+  constructor() {
+    super("Ця пошта вже зареєстрована");
+  }
+}
+
+export class Forbidden extends DomainError {
+  constructor() {
+    super("Ваша роль не дозволяє цю дію");
+  }
+}
+
+export class OAuthStateMismatch extends DomainError {
+  constructor() {
+    super("Сеанс входу недійсний");
+  }
+}
+
+export class OAuthEmailNotVerified extends DomainError {
+  constructor() {
+    super("Google не підтвердив пошту");
+  }
+}
+
+export class AccountExistsWithPassword extends DomainError {
+  constructor() {
+    super("Ця пошта вже зареєстрована з паролем");
+  }
+}
+
+export class OAuthNotConfigured extends DomainError {
+  constructor() {
+    super("Вхід через Google не налаштовано");
+  }
+}
+
+export class VenueNotFound extends DomainError {
+  constructor(readonly venueId: string) {
+    super(`Майданчика ${venueId} не існує`);
   }
 }

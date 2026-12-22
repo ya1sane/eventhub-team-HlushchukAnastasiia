@@ -30,8 +30,8 @@ export class OrdersService {
 
   private async own(userId: string, orderId: string): Promise<StoredOrder> {
     const order = await this.repo.byId(orderId);
-    if (!order) throw new E.OrderNotFound(orderId);
-    if (order.userId !== userId) throw new E.NotOrderOwner(orderId);
+    // чуже замовлення відповідає так само, як відсутнє (ADR-006)
+    if (!order || order.userId !== userId) throw new E.OrderNotFound(orderId);
     return order;
   }
 }
