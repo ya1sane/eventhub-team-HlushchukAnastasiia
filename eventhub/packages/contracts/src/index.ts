@@ -16,3 +16,4 @@ export type Problem = components["schemas"]["Problem"];
 export type Order = components["schemas"]["Order"];
 
 export * from "./schemas";
+export type FavoriteList = components["schemas"]["FavoriteList"];

@@ -42,6 +42,7 @@ export class EventRepository {
           ? { venue: { city: { equals: params.city, mode: "insensitive" } } }
           : {}),
         ...(params.category ? { category: params.category } : {}),
+        ...(params.q ? { title: { contains: params.q, mode: "insensitive" as const } } : {}),
         startsAt: {
           ...(params.from ? { gte: new Date(`${params.from}T00:00:00Z`) } : {}),
           ...(params.to ? { lte: new Date(`${params.to}T23:59:59.999Z`) } : {}),

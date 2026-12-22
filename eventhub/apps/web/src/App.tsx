@@ -1,4 +1,7 @@
+import { Route, Routes } from "react-router-dom";
 import { EventList } from "./features/catalog/EventList";
+import { EventPage } from "./features/catalog/EventPage";
+import { Filters } from "./features/catalog/Filters";
 
 export function App() {
   return (
@@ -8,7 +11,19 @@ export function App() {
         <p className="page__subtitle">Квитки на події</p>
       </header>
 
-      <EventList />
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <>
+              <Filters />
+              <EventList />
+            </>
+          }
+        />
+        <Route path="/events/:eventId" element={<EventPage />} />
+        <Route path="*" element={<p role="alert">Сторінку не знайдено</p>} />
+      </Routes>
     </main>
   );
 }
