@@ -1,5 +1,9 @@
 import { Link, Navigate, Route, Routes, useNavigate } from "react-router-dom";
 import { useAuth } from "./features/auth/auth-context";
+import { RequireAuth } from "./features/auth/RequireAuth";
+import { EventPage } from "./features/orders/EventPage";
+import { MyOrdersPage } from "./features/orders/MyOrdersPage";
+import { OrderPage } from "./features/orders/OrderPage";
 import { LoginPage } from "./features/auth/LoginPage";
 import { RequireRole } from "./features/auth/RequireRole";
 import { EventList } from "./features/catalog/EventList";
@@ -17,7 +21,8 @@ export function App() {
         <h1>EventHub</h1>
         <p className="page__subtitle">Квитки на події</p>
         <nav>
-          <Link to="/">Каталог</Link> {isOrganizer && <Link to="/organizer">Кабінет організатора</Link>}{" "}
+          <Link to="/">Каталог</Link> {user && <Link to="/orders">Мої замовлення</Link>}{" "}
+          {isOrganizer && <Link to="/organizer">Кабінет організатора</Link>}{" "}
           {user ? (
             <>
               <Link to="/me">{user.email}</Link> <button onClick={() => void logout()}>Вийти</button>
@@ -30,6 +35,9 @@ export function App() {
 
       <Routes>
         <Route path="/" element={<EventList />} />
+        <Route path="/events/:eventId" element={<EventPage />} />
+        <Route path="/orders" element={<RequireAuth><MyOrdersPage /></RequireAuth>} />
+        <Route path="/orders/:orderId" element={<RequireAuth><OrderPage /></RequireAuth>} />
         <Route
           path="/login"
           element={

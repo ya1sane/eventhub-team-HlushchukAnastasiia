@@ -21,9 +21,11 @@ enum EventCategory {
 }
 
 enum OrderStatus {
-  pending
-  paid
-  cancelled
+  PENDING
+  PAID
+  CANCELLED
+  EXPIRED
+  REFUNDED
 }
 
 enum Role {
@@ -42,6 +44,7 @@ model User {
   refreshTokens   RefreshToken[]
   oauthAccounts   OAuthAccount[]
   organizedEvents Event[]        @relation("OrganizedEvents")
+  orders          Order[]
 }
 
 model RefreshToken {
@@ -111,34 +114,41 @@ model Seat {
   priceCents Int
   status     SeatStatus  @default(FREE)
   event      Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  orderSeats OrderSeat[]
+  // до якого моменту діє резерв
+  holdExpiresAt DateTime?  @db.Timestamptz(3)
+  orderItem     OrderItem?
 
   @@unique([eventId, rowLabel, number])
   @@index([eventId, status])
+  @@index([status, holdExpiresAt])
 }
 
 model Order {
-  id        String      @id @default(uuid(7)) @db.Uuid
-  userId    String
-  eventId   String      @db.Uuid
-  status    OrderStatus @default(pending)
-  currency  String      @default("UAH") @db.Char(3)
-  createdAt DateTime    @default(now()) @db.Timestamptz(3)
-  event     Event       @relation(fields: [eventId], references: [id])
-  seats     OrderSeat[]
+  id             String      @id @default(uuid(7)) @db.Uuid
+  userId         String      @db.Uuid
+  eventId        String      @db.Uuid
+  status         OrderStatus @default(PENDING)
+  totalCents     Int
+  currency       String      @default("UAH") @db.Char(3)
+  holdExpiresAt  DateTime    @db.Timestamptz(3)
+  idempotencyKey String?     @unique
+  createdAt      DateTime    @default(now()) @db.Timestamptz(3)
+  updatedAt      DateTime    @updatedAt @db.Timestamptz(3)
+  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event          Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  items          OrderItem[]
 
-  @@index([eventId, status])
+  @@index([status, holdExpiresAt])
+  @@index([userId, createdAt])
 }
 
-model OrderSeat {
-  orderId String @db.Uuid
-  seatId  String @db.Uuid
-  // Ціна на момент покупки. Seat.priceCents організатор може змінити пізніше,
-  // а сума вже створеного замовлення не повинна змінюватися заднім числом.
+model OrderItem {
+  id         String @id @default(uuid(7)) @db.Uuid
+  orderId    String @db.Uuid
+  seatId     String @unique @db.Uuid
   priceCents Int
-  order      Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  seat       Seat  @relation(fields: [seatId], references: [id])
+  order      Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  seat       Seat   @relation(fields: [seatId], references: [id], onDelete: Cascade)
 
-  @@id([orderId, seatId])
-  @@index([seatId])
+  @@index([orderId])
 }

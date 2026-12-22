@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { Module } from "@nestjs/common";
 import { APP_FILTER } from "@nestjs/core";
+import { ScheduleModule } from "@nestjs/schedule";
 import { LoggerModule } from "nestjs-pino";
 import { AuthModule } from "./auth/auth.module";
 import { CatalogModule } from "./catalog/catalog.module";
@@ -29,6 +30,7 @@ import { PrismaModule } from "./prisma/prisma.module";
             : undefined,
       },
     }),
+    ScheduleModule.forRoot(),
     PrismaModule,
     HealthModule,
     CatalogModule,

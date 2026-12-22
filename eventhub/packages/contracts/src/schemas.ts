@@ -24,14 +24,21 @@ export type ListEventsQuery = z.infer<typeof listEventsQuery>;
 export const eventIdParam = z.object({ eventId: uuidLike });
 export type EventIdParam = z.infer<typeof eventIdParam>;
 
+// ─── Замовлення (тиждень 7) ───
+export const createOrderBody = z.object({
+  eventId: uuidLike,
+  seatIds: z
+    .array(uuidLike)
+    .min(1, "Оберіть хоча б одне місце")
+    .max(10, "Не більше десяти місць за раз")
+    .refine((ids) => new Set(ids).size === ids.length, { message: "Одне й те саме місце вказано двічі" }),
+});
+export type CreateOrderBody = z.infer<typeof createOrderBody>;
+
 export const orderIdParam = z.object({ orderId: uuidLike });
 export type OrderIdParam = z.infer<typeof orderIdParam>;
 
-export const createOrderBody = z.object({
-  eventId: uuidLike,
-  seatIds: z.array(z.string().min(1)).min(1),
-});
-export type CreateOrderBody = z.infer<typeof createOrderBody>;
+export const idempotencyKey = z.string().trim().min(8).max(200);
 
 const email = z.string().trim().toLowerCase().email();
 

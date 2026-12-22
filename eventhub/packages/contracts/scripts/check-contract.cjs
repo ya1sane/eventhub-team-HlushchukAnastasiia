@@ -25,9 +25,9 @@ same("limit.default", limit.default, shape.limit.parse(undefined));
 const category = params.find((p) => p.name === "category").schema.enum;
 same("category.enum", category, s.eventCategory.options);
 
-const order = spec.components.schemas.CreateOrder;
+const order = spec.components.schemas.CreateOrderRequest;
 same("CreateOrder.required", [...order.required].sort(), Object.keys(s.createOrderBody.shape).sort());
-same("seatIds.minItems", order.properties.seatIds.minItems, s.createOrderBody.shape.seatIds._def.minLength.value);
+same("seatIds.minItems", order.properties.seatIds.minItems, s.createOrderBody.shape.seatIds._def.schema._def.minLength.value);
 
 if (errors.length) {
   console.error("Zod-схеми розходяться з openapi.yaml:\n" + errors.join("\n"));

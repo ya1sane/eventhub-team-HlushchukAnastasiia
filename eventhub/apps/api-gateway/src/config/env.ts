@@ -14,6 +14,10 @@ const envSchema = z.object({
   JWT_ACCESS_SECRET: z.string().min(32),
   JWT_ACCESS_TTL_SECONDS: z.coerce.number().int().positive().default(900),
   REFRESH_TTL_DAYS: z.coerce.number().int().positive().default(30),
+  ORDER_HOLD_MINUTES: z.coerce.number().int().positive().default(15),
+  // z.coerce.boolean() вважав би рядок "false" істиною
+  SWEEPER_ENABLED: z.enum(["true", "false"]).default("true").transform((v) => v === "true"),
+  SWEEPER_BATCH: z.coerce.number().int().positive().default(200),
   // порожні значення означають, що вхід через Google не налаштовано
   GOOGLE_CLIENT_ID: z.string().default(""),
   GOOGLE_CLIENT_SECRET: z.string().default(""),

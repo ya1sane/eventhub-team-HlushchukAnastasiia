@@ -72,3 +72,10 @@ body {
 [role="alert"] {
   color: var(--accent);
 }
+
+.seat-row { display: flex; flex-wrap: wrap; gap: 0.25rem; align-items: center; margin-bottom: 0.25rem; }
+.seat-row > span { width: 1.5rem; }
+.seat { width: 2.25rem; height: 2.25rem; border: 1px solid var(--line); border-radius: 0.35rem; background: #fff; cursor: pointer; }
+.seat:disabled { background: #ddd; color: #888; cursor: not-allowed; }
+.seat--selected { background: var(--accent); color: #fff; }
+.seat--conflict { outline: 2px solid var(--accent); }

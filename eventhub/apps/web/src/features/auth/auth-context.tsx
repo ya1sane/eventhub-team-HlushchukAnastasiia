@@ -2,7 +2,6 @@ import { createContext, ReactNode, useContext, useEffect, useState } from "react
 import { useQueryClient } from "@tanstack/react-query";
 import type { User } from "@eventhub/contracts";
 import { api, refreshSession, setAccessToken } from "../../api/client";
-import { organizerKeys } from "../../api/keys";
 
 interface Auth {
   user: User | null;
@@ -29,7 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await api.POST("/auth/logout");
     setAccessToken(null);
     setUser(null);
-    qc.removeQueries({ queryKey: organizerKeys.all });
+    qc.clear(); // кеш із даними попереднього користувача
   }
 
   return <AuthContext.Provider value={{ user, loading, setUser, logout }}>{children}</AuthContext.Provider>;

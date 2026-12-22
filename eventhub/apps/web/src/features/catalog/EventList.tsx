@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
 import { api } from "../../api/client";
 import { eventKeys } from "../../api/keys";
 
@@ -21,7 +22,7 @@ export function EventList() {
     <ul className="event-list">
       {events.data.map((e) => (
         <li key={e.id}>
-          <strong>{e.title}</strong> — {e.venue.city}, {new Date(e.startsAt).toLocaleString("uk-UA")}
+          <Link to={`/events/${e.id}`}><strong>{e.title}</strong></Link> — {e.venue.city}, {new Date(e.startsAt).toLocaleString("uk-UA")}
           {" · від "}
           {(e.minPrice.amount / 100).toFixed(2)} грн
         </li>

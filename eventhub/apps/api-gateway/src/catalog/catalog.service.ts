@@ -1,12 +1,21 @@
 import { Injectable } from "@nestjs/common";
-import type { Event, EventPage, ListEventsQuery } from "@eventhub/contracts";
+import type { SeatMap, Event, EventPage, ListEventsQuery } from "@eventhub/contracts";
 import { EventNotFound } from "../common/problem/domain-errors";
 import { decodeCursor, encodeCursor } from "./cursor";
 import { EventRepository } from "./event.repository";
+import { SeatRepository } from "./seat.repository";
 
 @Injectable()
 export class CatalogService {
-  constructor(private readonly repo: EventRepository) {}
+  constructor(
+    private readonly repo: EventRepository,
+    private readonly seats: SeatRepository,
+  ) {}
+
+  async seatMap(eventId: string): Promise<SeatMap> {
+    await this.getOne(eventId); // порожня карта — нормально (фестиваль), відсутня подія — 404
+    return { eventId, seats: await this.seats.byEvent(eventId) };
+  }
 
   async list(query: ListEventsQuery): Promise<EventPage> {
     const { cursor, ...filters } = query;

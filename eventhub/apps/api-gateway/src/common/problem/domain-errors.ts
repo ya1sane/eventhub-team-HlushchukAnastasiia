@@ -35,27 +35,9 @@ export class OrderNotFound extends DomainError {
   }
 }
 
-export class SeatHeld extends DomainError {
-  constructor(readonly seatId: string) {
-    super(`Місце ${seatId} утримує інший покупець`);
-  }
-}
-
 export class EventCancelled extends DomainError {
   constructor(readonly eventId: string) {
     super(`Подію ${eventId} скасовано організатором`);
-  }
-}
-
-export class OrderNotCancellable extends DomainError {
-  constructor(readonly orderId: string) {
-    super(`Замовлення ${orderId} вже скасоване`);
-  }
-}
-
-export class SeatNotFound extends DomainError {
-  constructor(readonly seatId: string) {
-    super(`Місця ${seatId} немає в цій події`);
   }
 }
 
@@ -116,5 +98,23 @@ export class OAuthNotConfigured extends DomainError {
 export class VenueNotFound extends DomainError {
   constructor(readonly venueId: string) {
     super(`Майданчика ${venueId} не існує`);
+  }
+}
+
+export class SeatsUnavailable extends DomainError {
+  constructor(readonly seatIds: string[]) {
+    super("Хтось випередив вас: ці місця вже зайняті");
+  }
+}
+
+export class OrderStateConflict extends DomainError {
+  constructor(readonly current: string) {
+    super(`Замовлення вже не очікує оплати (стан: ${current})`);
+  }
+}
+
+export class IdempotencyKeyReused extends DomainError {
+  constructor() {
+    super("Цей ключ ідемпотентності вже використано з іншим запитом");
   }
 }

@@ -63,8 +63,8 @@ async function main(): Promise<void> {
     await prisma.venue.upsert({ where: { id: v.id }, update: v, create: v });
   }
 
-  // місця й замовлення перестворюються повністю
-  await prisma.order.deleteMany({});
+  // спершу замовлення, потім місця
+  const removedOrders = await prisma.order.deleteMany({});
   await prisma.seat.deleteMany({});
 
   let seatTotal = 0;
@@ -100,9 +100,11 @@ async function main(): Promise<void> {
       data: {
         id,
         eventId,
-        userId: "seed",
-        status: "paid",
-        seats: { create: seats.map((s) => ({ seatId: s.id, priceCents: s.priceCents })) },
+        userId: userIds[0]!,
+        status: "PAID",
+        totalCents: seats.reduce((sum, s) => sum + s.priceCents, 0),
+        holdExpiresAt: new Date(),
+        items: { create: seats.map((s) => ({ seatId: s.id, priceCents: s.priceCents })) },
       },
     });
     await prisma.seat.updateMany({
@@ -112,7 +114,7 @@ async function main(): Promise<void> {
     await prisma.event.update({ where: { id: eventId }, data: { availableSeats: { decrement: count } } });
   }
 
-  console.log(`Створено ${VENUES.length} майданчиків, ${EVENTS.length} подій, ${seatTotal} місць, ${USERS.length} користувачі`);
+  console.log(`Створено ${VENUES.length} майданчиків, ${EVENTS.length} подій, ${seatTotal} місць, ${USERS.length} користувачі, видалено замовлень: ${removedOrders.count}`);
 }
 
 main().finally(() => prisma.$disconnect());
