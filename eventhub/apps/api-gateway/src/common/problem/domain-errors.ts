@@ -58,3 +58,9 @@ export class OrderNotCancellable extends DomainError {
     super(`Замовлення ${orderId} вже скасоване`);
   }
 }
+
+export class SeatNotFound extends DomainError {
+  constructor(readonly seatId: string) {
+    super(`Місця ${seatId} немає в цій події`);
+  }
+}

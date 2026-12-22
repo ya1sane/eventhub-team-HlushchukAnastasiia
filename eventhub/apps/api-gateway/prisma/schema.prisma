@@ -1,0 +1,96 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum SeatStatus {
+  FREE
+  HELD
+  SOLD
+}
+
+enum EventCategory {
+  concert
+  theatre
+  sport
+  festival
+}
+
+enum OrderStatus {
+  pending
+  paid
+  cancelled
+}
+
+model Venue {
+  id     String  @id @default(uuid(7)) @db.Uuid
+  name   String
+  city   String
+  events Event[]
+
+  @@index([city])
+}
+
+model Event {
+  id             String        @id @default(uuid(7)) @db.Uuid
+  title          String
+  description    String?
+  category       EventCategory
+  startsAt       DateTime      @db.Timestamptz(3)
+  minPriceCents  Int
+  currency       String        @default("UAH") @db.Char(3)
+  availableSeats Int           @default(0)
+  cancelledAt    DateTime?     @db.Timestamptz(3)
+  venueId        String        @db.Uuid
+  createdAt      DateTime      @default(now()) @db.Timestamptz(3)
+  venue          Venue         @relation(fields: [venueId], references: [id])
+  seats          Seat[]
+  orders         Order[]
+
+  @@index([startsAt, id])
+  @@index([venueId])
+}
+
+model Seat {
+  id         String      @id @default(uuid(7)) @db.Uuid
+  eventId    String      @db.Uuid
+  rowLabel   String
+  number     Int
+  priceCents Int
+  status     SeatStatus  @default(FREE)
+  event      Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  orderSeats OrderSeat[]
+
+  @@unique([eventId, rowLabel, number])
+  @@index([eventId, status])
+}
+
+model Order {
+  id        String      @id @default(uuid(7)) @db.Uuid
+  userId    String
+  eventId   String      @db.Uuid
+  status    OrderStatus @default(pending)
+  currency  String      @default("UAH") @db.Char(3)
+  createdAt DateTime    @default(now()) @db.Timestamptz(3)
+  event     Event       @relation(fields: [eventId], references: [id])
+  seats     OrderSeat[]
+
+  @@index([eventId, status])
+}
+
+model OrderSeat {
+  orderId String @db.Uuid
+  seatId  String @db.Uuid
+  // Ціна на момент покупки. Seat.priceCents організатор може змінити пізніше,
+  // а сума вже створеного замовлення не повинна змінюватися заднім числом.
+  priceCents Int
+  order      Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  seat       Seat  @relation(fields: [seatId], references: [id])
+
+  @@id([orderId, seatId])
+  @@index([seatId])
+}

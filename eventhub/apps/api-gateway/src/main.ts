@@ -9,6 +9,7 @@ async function bootstrap(): Promise<void> {
   const app = await NestFactory.create(AppModule, { bufferLogs: true });
   app.useLogger(app.get(Logger));
   app.useGlobalPipes(new ZodValidationPipe());
+  app.enableShutdownHooks();
 
   // Дозволяємо запити з dev-сервера Vite.
   app.enableCors({ origin: env.WEB_ORIGIN, credentials: true });

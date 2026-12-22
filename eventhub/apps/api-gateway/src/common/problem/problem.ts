@@ -8,6 +8,7 @@ type ErrorClass = abstract new (...args: never[]) => E.DomainError;
 
 const MAP: [ErrorClass, string, string, number][] = [
   [E.InvalidCursor, "invalid-query", "Некоректний параметр запиту", 400],
+  [E.SeatNotFound, "invalid-query", "Некоректний параметр запиту", 400],
   [E.EventNotFound, "not-found", "Подію не знайдено", 404],
   [E.OrderNotFound, "not-found", "Замовлення не знайдено", 404],
   [E.NotOrderOwner, "not-owner", "Доступ до чужого замовлення заборонено", 403],

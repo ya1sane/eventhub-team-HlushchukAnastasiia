@@ -7,6 +7,7 @@ import { ProblemFilter } from "./common/problem/problem.filter";
 import { env } from "./config/env";
 import { HealthModule } from "./health/health.module";
 import { OrdersModule } from "./orders/orders.module";
+import { PrismaModule } from "./prisma/prisma.module";
 
 @Module({
   imports: [
@@ -26,6 +27,7 @@ import { OrdersModule } from "./orders/orders.module";
             : undefined,
       },
     }),
+    PrismaModule,
     HealthModule,
     CatalogModule,
     OrdersModule,

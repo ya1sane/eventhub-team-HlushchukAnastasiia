@@ -172,3 +172,12 @@ curl http://localhost:3000/health
 - RFC 9457 (формат помилок) — <https://www.rfc-editor.org/rfc/rfc9457>
 - Turborepo — <https://turborepo.com/docs>
 - pnpm workspaces — <https://pnpm.io/workspaces>
+
+## База даних (з лабораторної № 3)
+
+```bash
+docker compose up -d db          # дочекайтесь healthy
+cp apps/api-gateway/.env.example apps/api-gateway/.env
+pnpm --filter @eventhub/api-gateway db:reset   # міграції + сиди з нуля
+pnpm --filter @eventhub/api-gateway dev
+```
