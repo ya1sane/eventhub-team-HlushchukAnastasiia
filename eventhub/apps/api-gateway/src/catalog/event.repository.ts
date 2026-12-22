@@ -9,7 +9,7 @@ export type FindParams = Omit<ListEventsQuery, "cursor"> & { after?: CursorPosit
 
 type EventRow = Prisma.EventGetPayload<{ include: { venue: true } }>;
 
-function toEvent(row: EventRow): Event {
+export function toEvent(row: EventRow): Event {
   return {
     id: row.id,
     title: row.title,

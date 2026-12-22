@@ -32,3 +32,27 @@ export const createOrderBody = z.object({
   seatIds: z.array(z.string().min(1)).min(1),
 });
 export type CreateOrderBody = z.infer<typeof createOrderBody>;
+
+const email = z.string().trim().toLowerCase().email();
+
+export const registerBody = z.object({ email, password: z.string().min(10).max(128) });
+export type RegisterBody = z.infer<typeof registerBody>;
+
+export const loginBody = z.object({ email, password: z.string().min(1).max(128) });
+export type LoginBody = z.infer<typeof loginBody>;
+
+// organizerId навмисно не оголошений: власник береться лише з токена
+export const createEventBody = z.object({
+  title: z.string().trim().min(1).max(200),
+  description: z.string().max(2000).optional(),
+  category: eventCategory,
+  startsAt: z.string().datetime(),
+  venueId: uuidLike,
+  minPriceCents: z.number().int().min(0).max(2_000_000_000),
+});
+export type CreateEventBody = z.infer<typeof createEventBody>;
+
+export const updateEventBody = createEventBody
+  .partial()
+  .refine((body) => Object.keys(body).length > 0, "Потрібне хоча б одне поле");
+export type UpdateEventBody = z.infer<typeof updateEventBody>;
